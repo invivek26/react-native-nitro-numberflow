@@ -1,0 +1,19 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": [
+    "nitronumberflow"
+  ],
+  "ios": {
+    "iosModuleName": "NitroNumberflow"
+  },
+  "android": {
+    "androidNamespace": [
+      "nitronumberflow"
+    ],
+    "androidCxxLibName": "NitroNumberflow"
+  },
+  "autolinking": {},
+  "ignorePaths": [
+    "**/node_modules"
+  ]
+}
