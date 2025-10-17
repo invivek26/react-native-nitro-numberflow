@@ -31,14 +31,14 @@ namespace margelo::nitro::nitronumberflow {
     [[nodiscard]]
     DigitInfo toCpp() const {
       static const auto clazz = javaClassStatic();
-      static const auto fieldChar = clazz->getField<jni::JString>("char");
-      jni::local_ref<jni::JString> char = this->getFieldValue(fieldChar);
+      static const auto fieldCharacter = clazz->getField<jni::JString>("character");
+      jni::local_ref<jni::JString> character = this->getFieldValue(fieldCharacter);
       static const auto fieldIsDigit = clazz->getField<jboolean>("isDigit");
       jboolean isDigit = this->getFieldValue(fieldIsDigit);
       static const auto fieldIndex = clazz->getField<double>("index");
       double index = this->getFieldValue(fieldIndex);
       return DigitInfo(
-        char->toStdString(),
+        character->toStdString(),
         static_cast<bool>(isDigit),
         index
       );
@@ -55,7 +55,7 @@ namespace margelo::nitro::nitronumberflow {
       static const auto create = clazz->getStaticMethod<JSignature>("fromCpp");
       return create(
         clazz,
-        jni::make_jstring(value.char),
+        jni::make_jstring(value.character),
         value.isDigit,
         value.index
       );

@@ -12,7 +12,13 @@
     ],
     "androidCxxLibName": "NitroNumberflow"
   },
-  "autolinking": {},
+  "autolinking": {
+    "NumberFlowTurbo": {
+      "cpp": "HybridNumberFlowTurbo",
+      "swift": "HybridNumberFlowTurbo",
+      "kotlin": "HybridNumberFlowTurbo"
+    }
+  },
   "ignorePaths": [
     "**/node_modules"
   ]

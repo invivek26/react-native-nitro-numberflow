@@ -88,7 +88,7 @@ std::vector<DigitInfo> HybridNumberFlowTurbo::splitIntoDigits(const std::string&
     for (size_t i = 0; i < formattedValue.length(); ++i) {
         char c = formattedValue[i];
         DigitInfo info;
-        info.char_ = std::string(1, c);
+        info.character = std::string(1, c);
         info.isDigit = isDigit(c);
         info.index = static_cast<double>(i);
         digits.push_back(info);
@@ -123,7 +123,7 @@ std::vector<double> HybridNumberFlowTurbo::calculateAnimationPositions(const std
     
     for (const auto& digit : digits) {
         if (digit.isDigit) {
-            int digitValue = std::stoi(digit.char_);
+            int digitValue = std::stoi(digit.character);
             double targetPosition = calculateTargetPosition(digitValue, lineHeight);
             positions.push_back(targetPosition);
         } else {

@@ -81,7 +81,7 @@ class HybridNumberFlowTurbo: HybridNumberFlowTurboSpec() {
     override fun splitIntoDigits(formattedValue: String): Array<DigitInfo> {
         return formattedValue.mapIndexed { index, char ->
             DigitInfo(
-                char = char.toString(),
+                character = char.toString(),
                 isDigit = char.isDigit(),
                 index = index.toDouble()
             )
@@ -105,7 +105,7 @@ class HybridNumberFlowTurbo: HybridNumberFlowTurboSpec() {
     override fun calculateAnimationPositions(digits: Array<DigitInfo>, lineHeight: Double): DoubleArray {
         return digits.map { digit ->
             if (digit.isDigit) {
-                val digitValue = digit.char.toIntOrNull() ?: 0
+                val digitValue = digit.character.toIntOrNull() ?: 0
                 calculateTargetPosition(digitValue, lineHeight)
             } else {
                 0.0

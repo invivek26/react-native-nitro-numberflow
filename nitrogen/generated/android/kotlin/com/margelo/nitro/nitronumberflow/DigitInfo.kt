@@ -20,7 +20,7 @@ import com.margelo.nitro.core.*
 data class DigitInfo(
   @DoNotStrip
   @Keep
-  val char: String,
+  val character: String,
   @DoNotStrip
   @Keep
   val isDigit: Boolean,
@@ -36,8 +36,8 @@ data class DigitInfo(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(char: String, isDigit: Boolean, index: Double): DigitInfo {
-      return DigitInfo(char, isDigit, index)
+    private fun fromCpp(character: String, isDigit: Boolean, index: Double): DigitInfo {
+      return DigitInfo(character, isDigit, index)
     }
   }
 }

@@ -77,7 +77,7 @@ class HybridNumberFlowTurbo: HybridNumberFlowTurboSpec {
     func splitIntoDigits(formattedValue: String) throws -> [DigitInfo] {
         return formattedValue.enumerated().map { index, char in
             DigitInfo(
-                char: String(char),
+                character: String(char),
                 isDigit: char.isNumber,
                 index: Double(index)
             )
@@ -100,7 +100,7 @@ class HybridNumberFlowTurbo: HybridNumberFlowTurboSpec {
     
     func calculateAnimationPositions(digits: [DigitInfo], lineHeight: Double) throws -> [Double] {
         return digits.map { digit in
-            if digit.isDigit, let digitValue = Int(digit.char) {
+            if digit.isDigit, let digitValue = Int(digit.character) {
                 return calculateTargetPosition(digit: digitValue, lineHeight: lineHeight)
             }
             return 0.0

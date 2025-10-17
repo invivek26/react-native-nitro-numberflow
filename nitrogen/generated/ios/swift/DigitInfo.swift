@@ -18,18 +18,18 @@ public extension DigitInfo {
   /**
    * Create a new instance of `DigitInfo`.
    */
-  init(char: String, isDigit: Bool, index: Double) {
-    self.init(std.string(char), isDigit, index)
+  init(character: String, isDigit: Bool, index: Double) {
+    self.init(std.string(character), isDigit, index)
   }
 
-  var char: String {
+  var character: String {
     @inline(__always)
     get {
-      return String(self.__char)
+      return String(self.__character)
     }
     @inline(__always)
     set {
-      self.__char = std.string(newValue)
+      self.__character = std.string(newValue)
     }
   }
   

@@ -34,13 +34,13 @@ namespace margelo::nitro::nitronumberflow {
    */
   struct DigitInfo {
   public:
-    std::string char     SWIFT_PRIVATE;
+    std::string character     SWIFT_PRIVATE;
     bool isDigit     SWIFT_PRIVATE;
     double index     SWIFT_PRIVATE;
 
   public:
     DigitInfo() = default;
-    explicit DigitInfo(std::string char, bool isDigit, double index): char(char), isDigit(isDigit), index(index) {}
+    explicit DigitInfo(std::string character, bool isDigit, double index): character(character), isDigit(isDigit), index(index) {}
   };
 
 } // namespace margelo::nitro::nitronumberflow
@@ -53,14 +53,14 @@ namespace margelo::nitro {
     static inline margelo::nitro::nitronumberflow::DigitInfo fromJSI(jsi::Runtime& runtime, const jsi::Value& arg) {
       jsi::Object obj = arg.asObject(runtime);
       return margelo::nitro::nitronumberflow::DigitInfo(
-        JSIConverter<std::string>::fromJSI(runtime, obj.getProperty(runtime, "char")),
+        JSIConverter<std::string>::fromJSI(runtime, obj.getProperty(runtime, "character")),
         JSIConverter<bool>::fromJSI(runtime, obj.getProperty(runtime, "isDigit")),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, "index"))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const margelo::nitro::nitronumberflow::DigitInfo& arg) {
       jsi::Object obj(runtime);
-      obj.setProperty(runtime, "char", JSIConverter<std::string>::toJSI(runtime, arg.char));
+      obj.setProperty(runtime, "character", JSIConverter<std::string>::toJSI(runtime, arg.character));
       obj.setProperty(runtime, "isDigit", JSIConverter<bool>::toJSI(runtime, arg.isDigit));
       obj.setProperty(runtime, "index", JSIConverter<double>::toJSI(runtime, arg.index));
       return obj;
@@ -73,7 +73,7 @@ namespace margelo::nitro {
       if (!nitro::isPlainObject(runtime, obj)) {
         return false;
       }
-      if (!JSIConverter<std::string>::canConvert(runtime, obj.getProperty(runtime, "char"))) return false;
+      if (!JSIConverter<std::string>::canConvert(runtime, obj.getProperty(runtime, "character"))) return false;
       if (!JSIConverter<bool>::canConvert(runtime, obj.getProperty(runtime, "isDigit"))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, "index"))) return false;
       return true;

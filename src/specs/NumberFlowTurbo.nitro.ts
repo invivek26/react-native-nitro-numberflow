@@ -10,7 +10,7 @@ export interface FormatOptions {
 }
 
 export interface DigitInfo {
-  char: string
+  character: string
   isDigit: boolean
   index: number
 }

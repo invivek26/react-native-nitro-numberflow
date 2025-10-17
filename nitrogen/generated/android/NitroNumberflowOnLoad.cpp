@@ -16,6 +16,8 @@
 #include <NitroModules/HybridObjectRegistry.hpp>
 
 #include "JHybridNumberFlowTurboSpec.hpp"
+#include "HybridNumberFlowTurbo.hpp"
+#include <NitroModules/DefaultConstructableObject.hpp>
 
 namespace margelo::nitro::nitronumberflow {
 
@@ -29,7 +31,23 @@ int initialize(JavaVM* vm) {
     margelo::nitro::nitronumberflow::JHybridNumberFlowTurboSpec::registerNatives();
 
     // Register Nitro Hybrid Objects
-    
+    HybridObjectRegistry::registerHybridObjectConstructor(
+      "NumberFlowTurbo",
+      []() -> std::shared_ptr<HybridObject> {
+        static_assert(std::is_default_constructible_v<HybridNumberFlowTurbo>,
+                      "The HybridObject \"HybridNumberFlowTurbo\" is not default-constructible! "
+                      "Create a public constructor that takes zero arguments to be able to autolink this HybridObject.");
+        return std::make_shared<HybridNumberFlowTurbo>();
+      }
+    );
+    HybridObjectRegistry::registerHybridObjectConstructor(
+      "NumberFlowTurbo",
+      []() -> std::shared_ptr<HybridObject> {
+        static DefaultConstructableObject<JHybridNumberFlowTurboSpec::javaobject> object("com/margelo/nitro/nitronumberflow/HybridNumberFlowTurbo");
+        auto instance = object.create();
+        return instance->cthis()->shared();
+      }
+    );
   });
 }
 
